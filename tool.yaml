@@ -1,0 +1,49 @@
+name: survey-generator-form-builder
+title: 'Survey Generator & Form Builder'
+description: 'Turn a plain-text list of questions into a ready-to-use form or survey: JSON Schema, SurveyJS JSON and HTML, with required fields, rating scales and conditional logic.'
+version: "0.1"
+upstream:
+  repo: python-jsonschema/jsonschema
+requirements:
+  - jsonschema==4.23.0
+input:
+  properties:
+    title:
+      title: Form title
+      type: string
+      editor: textfield
+      description: 'Title of the form or survey. 1 to 200 characters.'
+      prefill: 'Customer Feedback'
+    description:
+      title: Description
+      type: string
+      editor: textarea
+      description: 'Optional intro text shown under the title. Up to 1000 characters.'
+      default: ''
+      prefill: 'Tell us what you think.'
+    outline:
+      title: Questions (one per line)
+      type: string
+      editor: textarea
+      description: 'One question per line, up to 100 questions and 20000 characters. Optional settings go in parentheses at the end of the line, separated by commas. Types: text, longtext, email, number, date, url, yesno, rating (rating 1-5, max 10), choice, multichoice, dropdown. Answer options follow a colon and are separated by | (example: choice: Red | Green | Blue). Add required to make a question mandatory. Add if q1 = Yes to show a question only when an earlier question (counted from q1, blank lines ignored) has that answer; != is also accepted. Leading bullets or numbers such as - or 1. are ignored. A line with no parentheses is an optional text question.'
+      prefill: |-
+        Your name (text, required)
+        Email (email)
+        How satisfied are you? (rating 1-5, required)
+        Would you recommend us? (yesno)
+        Why not? (longtext, if q4 = no)
+    submitLabel:
+      title: Submit button label
+      type: string
+      editor: textfield
+      description: 'Text of the submit button in the HTML output. 1 to 50 characters.'
+      default: 'Submit'
+      prefill: 'Submit'
+  required: [title, outline]
+pricing:
+  event: form
+  title: Form generated
+  usd: 0.01
+  per: row
+limits:
+  memoryMbytes: 256

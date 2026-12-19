@@ -1,0 +1,203 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "status",
+        "example": "ok"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "title",
+        "example": "Customer Feedback"
+      },
+      "questionCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "questionCount",
+        "example": 3
+      },
+      "requiredCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "requiredCount",
+        "example": 2
+      },
+      "questions": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "questions",
+        "example": [
+          {
+            "id": "q1",
+            "label": "Your name",
+            "type": "text",
+            "required": true,
+            "options": [],
+            "ratingMax": null,
+            "showIf": null
+          },
+          {
+            "id": "q2",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "options": [],
+            "ratingMax": null,
+            "showIf": null
+          },
+          {
+            "id": "q3",
+            "label": "How satisfied are you?",
+            "type": "rating",
+            "required": true,
+            "options": [],
+            "ratingMax": 5,
+            "showIf": null
+          }
+        ]
+      },
+      "jsonSchema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "jsonSchema",
+        "example": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "title": "Customer Feedback",
+          "type": "object",
+          "properties": {
+            "q1": {
+              "title": "Your name",
+              "type": "string"
+            },
+            "q2": {
+              "title": "Email",
+              "type": "string",
+              "format": "email"
+            },
+            "q3": {
+              "title": "How satisfied are you?",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "q1",
+            "q3"
+          ]
+        }
+      },
+      "surveyJson": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "surveyJson",
+        "example": {
+          "title": "Customer Feedback",
+          "pages": [
+            {
+              "name": "page1",
+              "elements": [
+                {
+                  "type": "text",
+                  "name": "q1",
+                  "title": "Your name",
+                  "isRequired": true
+                },
+                {
+                  "type": "text",
+                  "name": "q2",
+                  "title": "Email",
+                  "inputType": "email"
+                },
+                {
+                  "type": "rating",
+                  "name": "q3",
+                  "title": "How satisfied are you?",
+                  "rateMin": 1,
+                  "rateMax": 5,
+                  "isRequired": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "html": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "html",
+        "example": "<form id='generated-form' method='post'>\n<h1>Customer Feedback</h1>\n<div class='field'><label for='q1'>Your name <span class='req'>*</span></label><input type='text' id='q1' name='q1' required></div>\n"
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "title",
+          "questionCount",
+          "requiredCount",
+          "questions",
+          "jsonSchema",
+          "surveyJson",
+          "html"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "title": {
+            "label": "title"
+          },
+          "questionCount": {
+            "label": "questionCount"
+          },
+          "requiredCount": {
+            "label": "requiredCount"
+          },
+          "questions": {
+            "label": "questions"
+          },
+          "jsonSchema": {
+            "label": "jsonSchema"
+          },
+          "surveyJson": {
+            "label": "surveyJson"
+          },
+          "html": {
+            "label": "html"
+          }
+        }
+      }
+    }
+  }
+}
