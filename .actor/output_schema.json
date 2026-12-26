@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Survey Generator & Form Builder",
+  "description": "Turn a plain-text list of questions into a ready-to-use form or survey: JSON Schema, SurveyJS JSON and HTML, with required fields, rating scales and conditional logic.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
